@@ -1,53 +1,115 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b12"><title>THE QUIET INDEX</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070b10">
+<title>THE QUIET INDEX — Survival</title>
 <style>
-:root{--bg:#080b12;--panel:#111827;--line:#293448;--muted:#9aa8bc;--text:#edf2fa;--gold:#d7b56d;--red:#b75c63}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b2940 0%,var(--bg) 55%);color:var(--text);font:16px/1.55 Georgia,serif;min-height:100vh}button{font:inherit}.wrap{max-width:760px;margin:auto;padding:22px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 16px;margin-bottom:25px}.brand{letter-spacing:.22em;font:700 12px Arial,sans-serif;color:var(--gold)}.status{font:11px Arial,sans-serif;color:var(--muted);letter-spacing:.12em}.hero{text-align:center;padding:22px 8px 25px}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.3em;color:var(--gold)}h1{font:clamp(34px,9vw,58px)/1.05 Georgia,serif;letter-spacing:.07em;margin:14px 0 8px} .sub{color:var(--muted);font:12px Arial,sans-serif;letter-spacing:.2em}.rule{width:70px;height:1px;background:var(--gold);margin:22px auto}.card{background:linear-gradient(145deg,rgba(21,30,46,.96),rgba(12,17,27,.96));border:1px solid var(--line);border-radius:13px;padding:20px;margin:15px 0;box-shadow:0 14px 35px #0005}.casehead{display:flex;justify-content:space-between;gap:12px;align-items:center}.tag{color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.18em}.small{color:var(--muted);font:11px Arial,sans-serif}.story{font-size:17px;white-space:pre-line;margin:17px 0}.quote{border-left:2px solid var(--gold);padding:9px 14px;color:#e6d5b1;font-style:italic;margin:17px 0}.actions{display:grid;gap:10px;margin-top:18px}button.choice,.primary,.secondary{border:1px solid #46536a;border-radius:9px;padding:13px 15px;background:#151f30;color:var(--text);text-align:left;cursor:pointer;transition:.15s}button.choice:active,.primary:active,.secondary:active{transform:scale(.99);background:#26344a}.choice b{color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.12em;display:block;margin-bottom:4px}.primary{background:#b89450;color:#111827;border-color:#d7b56d;text-align:center;font:700 13px Arial,sans-serif;letter-spacing:.12em}.secondary{text-align:center;font:12px Arial,sans-serif;letter-spacing:.08em}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{border:1px solid var(--line);border-radius:8px;padding:11px;font-size:13px;color:#dce4ef;background:#0d1420}.item strong{display:block;color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.1em;margin-bottom:5px}.memory{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0;font-size:13px}.memory button{background:transparent;color:var(--gold);border:1px solid var(--line);border-radius:6px;padding:5px 9px;font:11px Arial,sans-serif}.foot{color:#718096;text-align:center;font:10px Arial,sans-serif;letter-spacing:.12em;margin-top:28px}.hidden{display:none}.notice{color:var(--muted);font-size:12px}.ending{color:var(--gold);font-size:20px}.bar{height:4px;background:#202b3d;border-radius:9px;overflow:hidden;margin:9px 0}.bar span{display:block;height:100%;background:var(--gold);width:50%}@media(min-width:600px){.wrap{padding-top:35px}.card{padding:26px}.story{font-size:19px}}
-</style></head>
-<body><main class="wrap">
-<header class="top"><div class="brand">THE QUIET INDEX</div><div class="status" id="saveStatus">LOCAL SAVE · READY</div></header>
-<section class="hero"><div class="eyebrow">AN INTERACTIVE MYSTERY</div><h1>THE QUIET<br>INDEX</h1><div class="sub">SOME MEMORIES SHOULD STAY LOST</div><div class="rule"></div></section>
-<section class="card" id="caseCard"><div class="casehead"><div class="tag" id="caseTag">CASE 001</div><div class="small" id="caseProgress">01 / 02</div></div><h2 id="sceneTitle">The 00:17 Call</h2><div class="bar"><span id="progressBar"></span></div><div class="story" id="story"></div><div class="quote hidden" id="quote"></div><div class="actions" id="actions"></div></section>
-<section class="card"><div class="casehead"><div class="tag">EVIDENCE FILE</div><div class="small" id="clueCount">0 CLUES</div></div><div class="grid" id="clues"><div class="notice">No evidence collected yet.</div></div></section>
-<section class="card"><div class="casehead"><div class="tag">MEMORY SLOTS</div><div class="small" id="memoryCount">0 / 3 KEPT</div></div><p class="notice">You can keep only three memories. When a new memory appears, choose what to forget.</p><div id="memories"></div></section>
-<section class="grid"><button class="secondary" id="resetBtn">RESTART STORY</button><button class="secondary" id="saveBtn">SAVE PROGRESS</button></section>
-<div class="foot">A FICTIONAL DETECTIVE EXPERIENCE · NO AI · NO ACCOUNT REQUIRED</div>
-</main>
+:root{--gold:#d9b66f;--red:#c94d52;--ink:#080d13}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05080d;color:#edf2f7;font-family:Arial,sans-serif;touch-action:none}
+canvas{display:block;width:100%;height:100%;background:#081018}
+#hud{position:fixed;inset:0;pointer-events:none}
+.top{position:absolute;top:env(safe-area-inset-top,10px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;text-shadow:0 2px 8px #000}
+.brand{font-size:11px;letter-spacing:.22em;color:var(--gold);font-weight:bold}.case{font-size:10px;color:#c4ccd7;letter-spacing:.12em;margin-top:5px}
+.stats{display:flex;gap:8px}.meter{width:94px;background:#101923c9;border:1px solid #53607166;border-radius:5px;padding:6px}.meter label{display:block;font-size:9px;letter-spacing:.12em;color:#c5ccd5;margin-bottom:4px}.track{height:5px;background:#34404c;border-radius:5px;overflow:hidden}.fill{height:100%;width:100%;background:#b9a06c}.fill.health{background:#bd5558}.objective{position:absolute;top:76px;left:12px;padding:8px 10px;background:#071019bb;border-left:2px solid var(--gold);font-size:11px;max-width:72%;color:#e4e8ed}
+#hint{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:12px;letter-spacing:.1em;color:#f1dba9;text-align:center;text-shadow:0 2px 8px #000;opacity:0;transition:opacity .2s}
+#controls{position:fixed;inset:0;pointer-events:none}
+#stick{position:absolute;left:22px;bottom:calc(22px + env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:#cbd5e11c;border:1px solid #cbd5e144;pointer-events:auto;touch-action:none}
+#nub{position:absolute;left:38px;top:38px;width:46px;height:46px;border-radius:50%;background:#d7c18b88;border:1px solid #f5e2b4aa}
+.actions{position:absolute;right:18px;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:auto}
+.act{width:64px;height:64px;border-radius:50%;border:1px solid #e3d1a477;background:#111b28c9;color:#f4e2bd;font-size:10px;font-weight:bold;letter-spacing:.08em;touch-action:none}
+.act.small{width:54px;height:54px}
+#desktop{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);font-size:10px;color:#cbd5e177;white-space:nowrap}
+#overlay{position:fixed;inset:0;background:radial-gradient(ellipse at center,#172230ee,#030609f5);display:flex;align-items:center;justify-content:center;padding:22px;z-index:5}
+.panel{width:min(520px,100%);border:1px solid #59627388;background:#0b121ceF;padding:26px;border-radius:12px;box-shadow:0 20px 80px #000;text-align:center}
+.eyebrow{font-size:10px;letter-spacing:.28em;color:var(--gold)}h1{font: bold clamp(30px,8vw,48px)/1.05 Georgia,serif;letter-spacing:.08em;margin:14px 0 8px}.desc{color:#b5bfcb;font-size:13px;line-height:1.6;margin:14px auto 20px;max-width:390px}
+button{font:inherit;cursor:pointer}.mainbtn{border:1px solid #e6c783;background:linear-gradient(#d8b56d,#a98342);color:#10151b;padding:14px 24px;border-radius:5px;font-size:11px;font-weight:bold;letter-spacing:.15em;width:100%}.subbtn{margin-top:10px;background:transparent;border:1px solid #465263;color:#c7d0dc;padding:11px 20px;border-radius:5px;font-size:10px;letter-spacing:.1em;width:100%}
+#toast{position:fixed;top:30%;left:50%;transform:translate(-50%,-50%);background:#08111de8;border:1px solid #d7b56d88;padding:12px 18px;color:#f1d9a7;font-size:12px;letter-spacing:.08em;z-index:4;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;max-width:85%}
+@media(min-width:800px){#stick,.actions{opacity:.72}#desktop{display:block}}@media(max-width:799px){#desktop{display:none}.meter{width:78px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">
+ <div class="top"><div><div class="brand">THE QUIET INDEX</div><div class="case" id="caseLabel">CASE 001 · THE ARCHIVE GROUNDS</div></div>
+ <div class="stats"><div class="meter"><label>HEALTH</label><div class="track"><div class="fill health" id="healthBar"></div></div></div><div class="meter"><label>STAMINA</label><div class="track"><div class="fill" id="staminaBar"></div></div></div></div></div>
+ <div class="objective" id="objective">OBJECTIVE · Find the brass key.</div><div id="hint"></div>
+</div>
+<div id="controls">
+ <div id="stick"><div id="nub"></div></div>
+ <div class="actions"><button class="act" id="runBtn">RUN</button><button class="act small" id="hideBtn">HIDE</button><button class="act small" id="useBtn">USE</button></div>
+ <div id="desktop">WASD / ARROWS · SHIFT RUN · E INTERACT · H HIDE</div>
+</div>
+<div id="toast"></div>
+<div id="overlay"><div class="panel"><div class="eyebrow">A CINEMATIC SURVIVAL MYSTERY</div><h1>THE QUIET<br>INDEX</h1><div style="color:#9ba8b7;font-size:10px;letter-spacing:.2em">CASE 001 · THE 00:17 CALL</div><p class="desc">The archive has been closed for eleven years. Something is moving between the trees. Find the key, recover the evidence, and reach the exit before it finds you.</p><button class="mainbtn" id="startBtn">ENTER THE ARCHIVE</button><button class="subbtn" id="resetBtn">RESET LOCAL SAVE</button></div></div>
 <script>
-const initial={case:0,scene:'start',clues:[],memories:[],flags:{},ending:null};
-let state;try{state=JSON.parse(localStorage.getItem('quietIndexSave'))||initial}catch(e){state=initial}
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
-const cases=[
-{tag:'CASE 001',title:'The 00:17 Call',scenes:{
-start:{text:'At 00:17, the archive telephone rings. The building has been closed for eleven years. On the desk: a cracked receiver, a wet map, and a door that was not here yesterday.\n\nA voice whispers from the dark.',quote:'“You have kept the wrong memories. Come below the place that has no shadow.”',choices:[['receiver','Pick up the cracked receiver.'],['map','Examine the wet map.'],['door','Open the new door.']]},
-receiver:{text:'You lift the receiver. Static scratches your ear, then a familiar voice speaks your name. “Do not trust the person who remembers you.” A paper slips from the receiver.',quote:'“THE BASEMENT REMEMBERS WHAT YOU ERASED.”',clue:'Receiver note',memory:'A voice knew your name.',choices:[['paper','Read the paper carefully.'],['map','Compare the voice warning with the wet map.']]},
-map:{text:'The map is wet, but no rain has entered the archive. A red circle marks a room labelled SUB-LEVEL 0. The building plans show no such level.',clue:'Map to Sub-Level 0',memory:'A room exists beneath the archive.',choices:[['receiver','Check the ringing receiver.'],['door','Follow the map to the new door.']]},
-door:{text:'The new door opens without a sound. Beyond it is a narrow stairwell descending into darkness. On the frame, someone has scratched: 00:17.',clue:'The impossible stairwell',memory:'A hidden stairwell appeared.',choices:[['map','Look for the room on the map.'],['receiver','Listen to the receiver one last time.']]},
-paper:{text:'The paper has two lines. The first is written in your handwriting. The second is dated tomorrow.',quote:'“If you reach the lower room, leave the key behind.”',clue:'Tomorrow’s warning',memory:'You may have written a warning from the future.',choices:[['endA','Descend into the hidden archive.'],['endB','Follow the map toward the false exit.']]},
-endA:{text:'You descend beneath the archive. At the bottom is a locked cabinet with three empty memory slots. A brass label reads: THE QUIET INDEX. Something inside knocks once.',ending:'THE ARCHIVE IS AWAKE',endingText:'You found the hidden archive. But the cabinet knows you are here. Case 001 is complete; the next file is waiting.'},
-endB:{text:'You follow the map to a blank wall. Behind the plaster is a small brass key and a message: “You chose the safer memory. That is why you are still trapped.”',ending:'THE FALSE EXIT',endingText:'You escaped the room, not the mystery. Case 001 is complete; the next file is waiting.'}
-}},
-{tag:'CASE 002',title:'The Room That Forgets',scenes:{start:{text:'Three days after the first case, a parcel arrives with no sender. Inside is a photograph of an empty hotel corridor. One room number has been scratched away. On the back: “You have already checked in.”',quote:'“Room 09 is waiting. Do not ask the receptionist your name.”',choices:[['photo','Inspect the photograph under the light.'],['key','Open the small envelope taped to the back.'],['hotel','Search the hotel address printed in the corner.']]},
-photo:{text:'Under the light, a second image appears: a shadow standing inside the scratched-out room. The shadow has no head. A date is written beneath it: tomorrow.',clue:'The headless shadow',memory:'A photograph shows tomorrow.',choices:[['hotel','Go to the hotel.'],['key','Open the envelope.']]},
-key:{text:'Inside the envelope is a brass key marked 09 and a receipt for one night’s stay. The guest name is missing, but the signature looks like yours.',clue:'Room 09 key',memory:'You may have stayed there before.',choices:[['hotel','Visit the hotel.'],['photo','Compare the key with the photograph.']]},
-hotel:{text:'The hotel stands on a street that does not appear on any map. The receptionist slides a register toward you. Every page is blank except one: Room 09 — checked in at 00:17.',clue:'The impossible hotel register',memory:'Your check-in time is 00:17.',choices:[['room','Use the key on Room 09.'],['reception','Ask the receptionist who checked you in.']]},
-reception:{text:'The receptionist smiles without looking up. “You asked me that last time.” A bell rings behind the desk. The register now shows two signatures: yours, and one written upside down.',quote:'“One of you is the guest. The other is the memory.”',clue:'The second signature',choices:[['room','Go to Room 09.'],['leave','Leave the hotel immediately.']]},
-room:{text:'The key turns. Inside, the room is identical to the archive office. A telephone sits on the desk. It begins to ring. Beside it is a note: “Choose which version of tonight you believe.”',clue:'The room repeats the archive',choices:[['answer','Answer the telephone.'],['note','Read the note beneath the phone.']]},
-answer:{text:'A voice says: “You are not investigating the Index. The Index is investigating you.” The line goes dead. On the mirror, words appear: CASE 003 IS NOT A PLACE.',ending:'THE ROOM REMEMBERS',endingText:'You learned the hotel is connected to the archive. The mystery deepens. Case 002 complete.'},
-note:{text:'The note is in your handwriting: “If the room is empty, you are early. If the room is full, you are late.” The lights go out. When they return, the door is gone.',ending:'THE DOOR DISAPPEARS',endingText:'The hotel has kept your exit. You found another piece of the Index, but not the way out. Case 002 complete.'},
-leave:{text:'You step outside. The street is gone, replaced by the archive corridor. A new file waits on the desk, marked CASE 003.',ending:'BACK WHERE IT BEGAN',endingText:'The hotel has returned you to the archive. Case 002 complete.'}
-}}
+let W=0,H=0,dpr=1,last=0,gameOn=false,won=false,hidden=false,near=null,toastTimer;
+const keys={};let joy={x:0,y:0,active:false},running=false;
+const levels=[
+ {name:'THE ARCHIVE GROUNDS',goal:'Find the brass key and reach the archive door.',exit:[0,-570],key:[-130,-210],clue:[140,-360],enemy:[240,-430],seed:1},
+ {name:'THE HOTEL THAT FORGETS',goal:'Find the room key. Avoid the corridor shadow.',exit:[0,-620],key:[160,-220],clue:[-150,-400],enemy:[-230,-470],seed:2},
+ {name:'THE FLOODED BASEMENT',goal:'Recover the tape and escape the lower level.',exit:[0,-650],key:[-170,-290],clue:[170,-440],enemy:[230,-510],seed:3},
+ {name:'THE OLD WELL',goal:'Find the missing page and reach the gate.',exit:[0,-700],key:[140,-320],clue:[-180,-500],enemy:[-240,-540],seed:4},
+ {name:'THE SILENT WARD',goal:'Recover the patient file and escape.',exit:[0,-680],key:[-140,-260],clue:[160,-480],enemy:[250,-550],seed:5},
+ {name:'THE RED STAIRCASE',goal:'Find the fuse and unlock the emergency exit.',exit:[0,-720],key:[170,-310],clue:[-170,-530],enemy:[-250,-580],seed:6},
+ {name:'THE ASHEN THEATRE',goal:'Find the projector reel and leave the theatre.',exit:[0,-740],key:[-160,-330],clue:[180,-540],enemy:[240,-610],seed:7},
+ {name:'THE EMPTY SCHOOL',goal:'Find the classroom register and escape.',exit:[0,-760],key:[150,-350],clue:[-190,-560],enemy:[-250,-630],seed:8},
+ {name:'THE BLACKOUT',goal:'Restore the power cell and reach the outer gate.',exit:[0,-790],key:[-170,-370],clue:[180,-590],enemy:[260,-650],seed:9},
+ {name:'THE QUIET INDEX',goal:'Recover the final memory and escape the Index.',exit:[0,-850],key:[170,-390],clue:[-190,-650],enemy:[-260,-710],seed:10}
 ];
-function addUnique(arr,v){if(v&&!arr.includes(v))arr.push(v)}
-function go(scene){state.scene=scene;state.ending=null;render()}
-function remember(m){if(!m)return;if(state.memories.length>=3){let old=state.memories.shift();state.flags.forgotten=old}addUnique(state.memories,m)}
-function choose(id){let c=cases[state.case],s=c.scenes[state.scene];if(s.clue)addUnique(state.clues,s.clue);if(s.memory)remember(s.memory);if(id==='endA'||id==='endB'){go(id);return}if(id==='room'&&state.case===1){go('room');return}if(id==='answer'||id==='note'||id==='leave'){go(id);return}if(id==='receiver'&&state.case===0)go('receiver');else if(id==='map'&&state.case===0)go('map');else if(id==='door'&&state.case===0)go('door');else if(id==='paper')go('paper');else if(id==='photo'||id==='key'||id==='hotel'||id==='reception')go(id);else if(id==='end'){go('endA')}else{go(id)}save()}
-function render(){let c=cases[state.case],s=c.scenes[state.scene]||c.scenes.start;$('caseTag').textContent=c.tag;$('sceneTitle').textContent=c.title;$('caseProgress').textContent=(state.case+1)+' / 02';$('progressBar').style.width=(state.case? '100%':'50%');$('story').textContent=s.text;$('quote').textContent=s.quote||'';$('quote').classList.toggle('hidden',!s.quote);$('actions').innerHTML='';if(s.ending){$('story').textContent=s.text+'\n\n'+s.endingText;$('quote').textContent=s.ending;$('quote').classList.remove('hidden');let b=document.createElement('button');b.className='primary';b.textContent=state.case===0?'OPEN CASE 002':'RETURN TO THE INDEX';b.onclick=()=>{if(state.case===0){state.case=1;state.scene='start';save();render()}else{state.case=0;state.scene='start';state.clues=[];state.memories=[];save();render()}};$('actions').append(b)}else{s.choices.forEach(([id,label])=>{let b=document.createElement('button');b.className='choice';b.innerHTML='<b>INVESTIGATE</b>'+label;b.onclick=()=>choose(id);$('actions').append(b)})}
-$('clues').innerHTML=state.clues.length?state.clues.map(x=>'<div class="item"><strong>EVIDENCE</strong>'+escapeHtml(x)+'</div>').join(''):'<div class="notice">No evidence collected yet.</div>';$('clueCount').textContent=state.clues.length+' CLUES';$('memoryCount').textContent=state.memories.length+' / 3 KEPT';$('memories').innerHTML=state.memories.length?state.memories.map((m,i)=>'<div class="memory"><span>'+escapeHtml(m)+'</span><button data-i="'+i+'">FORGET</button></div>').join(''):'<div class="notice">No memories kept yet.</div>';$('memories').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.memories.splice(+b.dataset.i,1);save();render()})}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function save(){localStorage.setItem('quietIndexSave',JSON.stringify(state));$('saveStatus').textContent='PROGRESS SAVED'}
-$('saveBtn').onclick=()=>{save();$('saveStatus').textContent='SAVED JUST NOW'};$('resetBtn').onclick=()=>{if(confirm('Erase saved progress and restart?')){state=JSON.parse(JSON.stringify(initial));save();render()}};
-render();
-</script></body></html>
+let level=0,player={x:0,y:0,hp:100,stamina:100,angle:0},enemy={x:0,y:0,active:false},hasKey=false,hasClue=false,progress=0,save={level:0,completed:[]},world=[];
+try{save=JSON.parse(localStorage.getItem('tqi_survival_save'))||save;level=Math.min(9,save.level||0)}catch(e){}
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);resize();
+function makeWorld(){let seed=levels[level].seed;world=[];for(let i=0;i<55;i++){let a=Math.sin(i*127.1+seed*19.3)*43758.5453,r=a-Math.floor(a);let b=Math.sin(i*71.7+seed*9.1)*24634.6345,s=b-Math.floor(b);world.push({x:(r-.5)*950,y:-40-s*1050,size:18+s*36,type:i%4})}}
+function resetLevel(){let l=levels[level];player={x:0,y:0,hp:100,stamina:100,angle:0};enemy={x:l.enemy[0],y:l.enemy[1],active:true};hasKey=false;hasClue=false;hidden=false;won=false;makeWorld();updateHUD()}
+function updateHUD(){$('caseLabel').textContent=`CASE ${String(level+1).padStart(3,'0')} · ${levels[level].name}`;$('objective').textContent='OBJECTIVE · '+(hasKey?'Reach the exit.':levels[level].goal);$('healthBar').style.width=player.hp+'%';$('staminaBar').style.width=player.stamina+'%'}
+function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,1700)}
+function worldToScreen(x,y){let scale=1.18/(1+Math.max(0,-y+player.y+100)/1500);return {x:W/2+(x-player.x)*scale,y:H*.68+(y-player.y)*scale,scale}}
+function drawTree(o){let p=worldToScreen(o.x,o.y);if(p.y<-100||p.y>H+100)return;let s=o.size*p.scale;ctx.fillStyle='#05090b';ctx.beginPath();ctx.ellipse(p.x,p.y+4*s, s*.45,s*.18,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=o.type%2?'#111f20':'#142522';ctx.beginPath();ctx.moveTo(p.x,p.y-s*2);ctx.lineTo(p.x-s,p.y+s*.4);ctx.lineTo(p.x+s,p.y+s*.4);ctx.closePath();ctx.fill();ctx.fillStyle='#182a26';ctx.beginPath();ctx.moveTo(p.x,p.y-s*1.3);ctx.lineTo(p.x-s*.8,p.y+s*.8);ctx.lineTo(p.x+s*.8,p.y+s*.8);ctx.closePath();ctx.fill()}
+function drawObject(pos,color,label){let p=worldToScreen(pos[0],pos[1]);let s= Math.max(.6,p.scale);ctx.save();ctx.translate(p.x,p.y);ctx.scale(s,s);ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=18;ctx.beginPath();ctx.arc(0,-9,8,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#e7e1d2';ctx.font='10px Arial';ctx.textAlign='center';ctx.fillText(label,0,-23);ctx.restore()}
+function drawCharacter(x,y,angle,isEnemy=false){let p=worldToScreen(x,y),s=Math.max(.55,p.scale);ctx.save();ctx.translate(p.x,p.y);ctx.scale(s,s);
+ctx.fillStyle='#02040599';ctx.beginPath();ctx.ellipse(0,4,18,8,0,0,Math.PI*2);ctx.fill();
+if(isEnemy){ctx.fillStyle='#090a0b';ctx.beginPath();ctx.ellipse(0,-15,13,22,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#bd4448';ctx.shadowColor='#d22';ctx.shadowBlur=14;ctx.fillRect(-7,-25,4,3);ctx.fillRect(4,-25,4,3);ctx.shadowBlur=0}
+else{ctx.rotate(angle);ctx.fillStyle=hidden?'#29323a':'#253d4c';ctx.beginPath();ctx.moveTo(0,-33);ctx.lineTo(-13,-15);ctx.lineTo(-11,0);ctx.lineTo(11,0);ctx.lineTo(13,-15);ctx.closePath();ctx.fill();ctx.fillStyle='#b3a18a';ctx.beginPath();ctx.arc(0,-38,8,0,Math.PI*2);ctx.fill();ctx.fillStyle='#10171e';ctx.fillRect(-10,-1,8,12);ctx.fillRect(2,-1,8,12);ctx.fillStyle='#d8c18c';ctx.fillRect(-2,-18,4,3)}
+ctx.restore()}
+function draw(){ctx.clearRect(0,0,W,H);let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a141a');g.addColorStop(.55,'#101b1b');g.addColorStop(1,'#080d11');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // distant moonlight and path
+ let glow=ctx.createRadialGradient(W/2,H*.38,5,W/2,H*.38,H*.7);glow.addColorStop(0,'#7b8b8250');glow.addColorStop(1,'#07101400');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#111a19';ctx.beginPath();ctx.moveTo(W*.35,0);ctx.lineTo(W*.65,0);ctx.lineTo(W*.88,H);ctx.lineTo(W*.12,H);ctx.closePath();ctx.fill();
+ // path markings
+ ctx.strokeStyle='#7c796044';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W*.49,0);ctx.lineTo(W*.42,H);ctx.moveTo(W*.51,0);ctx.lineTo(W*.58,H);ctx.stroke();
+ world.forEach(drawTree);
+ let l=levels[level];drawObject(l.exit,'#d6c17e','EXIT');if(!hasKey)drawObject(l.key,'#d6b45f','KEY');if(!hasClue)drawObject(l.clue,'#78a9bd','EVIDENCE');
+ drawCharacter(enemy.x,enemy.y,0,true);drawCharacter(player.x,player.y,player.angle,false);
+ // flashlight cone
+ let pp=worldToScreen(player.x,player.y);ctx.save();ctx.globalCompositeOperation='screen';let cone=ctx.createRadialGradient(pp.x,pp.y-35,5,pp.x,pp.y-170,230);cone.addColorStop(0,'#d8d1a72c');cone.addColorStop(1,'#d8d1a700');ctx.fillStyle=cone;ctx.beginPath();ctx.moveTo(pp.x-160,pp.y-260);ctx.lineTo(pp.x+160,pp.y-260);ctx.lineTo(pp.x+90,pp.y-20);ctx.lineTo(pp.x-90,pp.y-20);ctx.closePath();ctx.fill();ctx.restore();
+ // vignette
+ let v=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.18,W/2,H/2,Math.max(W,H)*.72);v.addColorStop(0,'#00000000');v.addColorStop(1,'#000b10d9');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+}
+function dist(a,b){return Math.hypot(a[0]-b.x,a[1]-b.y)}
+function interact(){let l=levels[level];if(dist(l.key,player)<65&&!hasKey){hasKey=true;toast('KEY FOUND · THE LOCK REMEMBERS');updateHUD();return}if(dist(l.clue,player)<70&&!hasClue){hasClue=true;toast('EVIDENCE RECOVERED · MEMORY FRAGMENT');updateHUD();return}if(dist(l.exit,player)<90){if(!hasKey){toast('THE EXIT IS LOCKED · FIND THE KEY');return}completeLevel();return}toast('NOTHING TO INTERACT WITH')}
+function completeLevel(){if(won)return;won=true;save.completed.push(level);if(level<9){level++;save.level=level;localStorage.setItem('tqi_survival_save',JSON.stringify(save));$('overlay').style.display='flex';$('overlay').querySelector('.eyebrow').textContent='CASE COMPLETE';$('overlay').querySelector('h1').innerHTML='YOU<br>ESCAPED';$('overlay').querySelector('.desc').textContent='Evidence secured. The next location is waiting. Every escape reveals another part of the Index.';$('startBtn').textContent='ENTER NEXT CASE';$('resetBtn').textContent='RESET ALL PROGRESS'}else{$('overlay').style.display='flex';$('overlay').querySelector('.eyebrow').textContent='THE INDEX IS BROKEN';$('overlay').querySelector('h1').textContent='CASE CLOSED';$('overlay').querySelector('.desc').textContent='You survived all ten locations. But one memory is still missing.';$('startBtn').textContent='PLAY AGAIN';}}
+function move(dt){if(!gameOn||won)return;let dx=0,dy=0;if(keys.KeyW||keys.ArrowUp)dy-=1;if(keys.KeyS||keys.ArrowDown)dy+=1;if(keys.KeyA||keys.ArrowLeft)dx-=1;if(keys.KeyD||keys.ArrowRight)dx+=1;dx+=joy.x;dy+=joy.y;let len=Math.hypot(dx,dy);if(len>1){dx/=len;dy/=len}let sprint=(keys.ShiftLeft||keys.ShiftRight||running)&&player.stamina>1&&len>.1;let speed=sprint?190:112;if(sprint)player.stamina=Math.max(0,player.stamina-30*dt);else player.stamina=Math.min(100,player.stamina+17*dt);if(len>.08){player.x+=dx*speed*dt;player.y+=dy*speed*dt;player.angle=Math.atan2(dx,-dy)}player.x=Math.max(-420,Math.min(420,player.x));player.y=Math.max(-80,Math.min(100,player.y));
+ let eDist=Math.hypot(player.x-enemy.x,player.y-enemy.y);if(!hidden&&eDist<360){let ex=player.x-enemy.x,ey=player.y-enemy.y,el=Math.hypot(ex,ey)||1;enemy.x+=ex/el*74*dt;enemy.y+=ey/el*74*dt}if(eDist<34&&!hidden){player.hp-=22*dt;if(player.hp<=0){player.hp=0;gameOn=false;toast('YOU WERE FOUND');$('overlay').style.display='flex';$('overlay').querySelector('.eyebrow').textContent='MEMORY LOST';$('overlay').querySelector('h1').textContent='YOU WERE FOUND';$('overlay').querySelector('.desc').textContent='The archive kept you. Try again, and use HIDE when the shadow gets close.';$('startBtn').textContent='RETRY CASE'} }
+ updateHUD();near=null;let l=levels[level];if(dist(l.key,player)<70&&!hasKey)near='KEY · TAP USE';else if(dist(l.clue,player)<75&&!hasClue)near='EVIDENCE · TAP USE';else if(dist(l.exit,player)<100)near=hasKey?'EXIT · TAP USE':'LOCKED EXIT';$('hint').textContent=near||'';$('hint').style.opacity=near?1:0;
+}
+function frame(t){let dt=Math.min(.04,(t-last)/1000||0);last=t;move(dt);if(!hidden&&Math.hypot(player.x-enemy.x,player.y-enemy.y)<390&&gameOn){/* threat remains visible */}draw();requestAnimationFrame(frame)}
+function start(){if(won&&level===9){level=0;save={level:0,completed:[]}}if(!gameOn){resetLevel();gameOn=true;$('overlay').style.display='none';$('overlay').querySelector('.eyebrow').textContent='A CINEMATIC SURVIVAL MYSTERY';$('overlay').querySelector('h1').innerHTML='THE QUIET<br>INDEX';$('overlay').querySelector('.desc').textContent='The archive has been closed for eleven years. Something is moving between the trees. Find the key, recover the evidence, and reach the exit before it finds you.';$('startBtn').textContent='ENTER THE ARCHIVE';}}
+$('startBtn').onclick=()=>{if($('startBtn').textContent==='RETRY CASE')resetLevel();start()};
+$('resetBtn').onclick=()=>{if(confirm('Reset all saved cases?')){localStorage.removeItem('tqi_survival_save');level=0;save={level:0,completed:[]};resetLevel();toast('SAVE RESET')}};
+$('useBtn').addEventListener('pointerdown',e=>{e.preventDefault();interact()});
+$('hideBtn').addEventListener('pointerdown',e=>{e.preventDefault();hidden=!hidden;toast(hidden?'YOU ARE HIDING':'YOU LEFT COVER');$('hideBtn').textContent=hidden?'UNHIDE':'HIDE'});
+$('runBtn').addEventListener('pointerdown',e=>{e.preventDefault();running=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>$('runBtn').addEventListener(ev,()=>running=false));
+addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')interact();if(e.code==='KeyH'){hidden=!hidden;toast(hidden?'YOU ARE HIDING':'YOU LEFT COVER')}});
+addEventListener('keyup',e=>keys[e.code]=false);
+const stick=$('stick'),nub=$('nub');function setJoy(e){let r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,m=Math.min(38,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);joy.x=Math.cos(a)*m/38;joy.y=Math.sin(a)*m/38;nub.style.left=(38+joy.x*38)+'px';nub.style.top=(38+joy.y*38)+'px'}
+stick.addEventListener('pointerdown',e=>{joy.active=true;stick.setPointerCapture(e.pointerId);setJoy(e)});stick.addEventListener('pointermove',e=>{if(joy.active)setJoy(e)});function endJoy(){joy.active=false;joy.x=joy.y=0;nub.style.left='38px';nub.style.top='38px'}stick.addEventListener('pointerup',endJoy);stick.addEventListener('pointercancel',endJoy);
+makeWorld();updateHUD();requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
